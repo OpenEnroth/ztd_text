@@ -321,6 +321,27 @@ namespace ztd { namespace text {
 
 				// Advance past lead surrogate BEFORE checking bounds, so we can detect incomplete sequences
 				::ztd::ranges::iter_advance(__in_it);
+				if constexpr (__surrogates_allowed) {
+					// A lead surrogate at the end of the input has no trail surrogate to pair up with, which is the
+					// same situation as the one handled below, where a lead surrogate is followed by a non-trail unit.
+					// So serialize it as-is rather than reporting an incomplete sequence.
+					if (__in_it == __in_last) {
+						if constexpr (__call_error_handler) {
+							if (__out_it == __out_last) {
+								__self_t __self {};
+								return ::std::forward<_ErrorHandler>(__error_handler)(__self,
+									_Result(_SubInput(::std::move(__in_it), ::std::move(__in_last)),
+									     _SubOutput(::std::move(__out_it), ::std::move(__out_last)), __s,
+									     encoding_error::insufficient_output_space),
+									::ztd::span<code_unit>(), ::ztd::span<code_point>());
+							}
+						}
+						*__out_it = static_cast<code_point>(__lead16);
+						::ztd::ranges::iter_advance(__out_it);
+						return _Result(_SubInput(::std::move(__in_it), ::std::move(__in_last)),
+							_SubOutput(::std::move(__out_it), ::std::move(__out_last)), __s, encoding_error::ok);
+					}
+				}
 				if constexpr (__call_error_handler) {
 					if (__in_it == __in_last) {
 						__self_t __self {};
