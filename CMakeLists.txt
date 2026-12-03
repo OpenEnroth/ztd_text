@@ -150,9 +150,8 @@ FetchContent_MakeAvailable(ztd.inline_containers)
 
 # ztd.encoding_tables
 FetchContent_Declare(ztd.encoding_tables
-	GIT_REPOSITORY https://github.com/soasis/encoding_tables.git
-	GIT_SHALLOW    ON
-	GIT_TAG        main)
+	GIT_REPOSITORY https://github.com/OpenEnroth/ztd_encoding_tables.git
+	GIT_TAG        c0c5de5a45dee2fc3a8a3c6831d7070acae435ad)
 FetchContent_MakeAvailable(ztd.encoding_tables)
 
 # ztd.cuneicode
