@@ -151,7 +151,7 @@ FetchContent_MakeAvailable(ztd.inline_containers)
 # ztd.encoding_tables
 FetchContent_Declare(ztd.encoding_tables
 	GIT_REPOSITORY https://github.com/OpenEnroth/ztd_encoding_tables.git
-	GIT_TAG        02f5b74c920b4616dcbf46cd92349b0a1d12efe0)
+	GIT_TAG        2b70a539100acfdebb8883360d49967c49b80016)
 FetchContent_MakeAvailable(ztd.encoding_tables)
 
 # ztd.cuneicode
